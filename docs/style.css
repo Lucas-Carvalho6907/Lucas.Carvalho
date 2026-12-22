@@ -1,0 +1,120 @@
+/* Lucas Carvalho — estilo premium (5 efeitos do vídeo):
+   1 smooth scroll com inércia · 2 texto revelado por máscara ·
+   3 foto viva no topo · 4 scrollytelling com pin · 5 view transition */
+:root{
+  --fundo:#0b0f17; --fundo2:#0f172a; --texto:#f8fafc; --suave:#94a3b8;
+  --ouro:#38bdf8; --ouro2:#6366f1; --linha:rgba(56,189,248,.25);
+  --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:var(--fundo);color:var(--texto);font-family:var(--sans);overflow-x:hidden}
+::selection{background:var(--ouro);color:#0b0f17}
+em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--ouro)}
+a{color:inherit;text-decoration:none}
+.eyebrow{text-transform:uppercase;letter-spacing:.28em;font-size:.72rem;color:var(--ouro);margin-bottom:1rem}
+
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:1.1rem clamp(1.2rem,5vw,4rem);background:linear-gradient(rgba(11,15,23,.85),transparent);backdrop-filter:blur(6px)}
+.marca{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+.marca span{color:var(--ouro)}
+.menu{display:flex;gap:2rem;align-items:center;font-size:.92rem}
+.menu a{opacity:.85;transition:opacity .3s}.menu a:hover{opacity:1;color:var(--ouro)}
+.btn-pill{background:var(--texto);color:#0b0f17!important;padding:.55rem 1.2rem;border-radius:999px;font-weight:600}
+.menu-btn{display:none;background:none;border:0;color:var(--texto);font-size:1.4rem;cursor:pointer}
+.sidebar{position:fixed;top:0;right:-280px;width:260px;height:100dvh;z-index:60;background:var(--fundo2);
+  display:flex;flex-direction:column;gap:1.4rem;padding:4.5rem 2rem;font-size:1.15rem;transition:right .45s cubic-bezier(.22,1,.36,1)}
+.sidebar.aberta{right:0}
+.close-btn{position:absolute;top:1.2rem;right:1.4rem;background:none;border:0;color:var(--texto);font-size:1.3rem;cursor:pointer}
+
+/* 2) texto revelado por máscara */
+.titulo-mascara{font-family:var(--serif);font-weight:600;line-height:1.04;font-size:clamp(2.4rem,6vw,4.6rem)}
+.titulo-mascara .linha{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.titulo-mascara .linha>span{display:block;transform:translateY(115%);transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.titulo-mascara.visivel .linha>span{transform:none}
+.titulo-mascara .linha:nth-child(2)>span{transition-delay:.14s}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1)}
+.reveal.visivel{opacity:1;transform:none}
+
+/* 3) foto viva no topo */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:7rem clamp(1.2rem,6vw,5rem) 4rem;overflow:hidden}
+.hero-foto{position:absolute;inset:0}
+.hero-foto img{width:100%;height:112%;object-fit:cover;object-position:74% 18%;
+  animation:aproxima 18s ease-in-out infinite alternate;will-change:transform}
+@keyframes aproxima{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.hero-veu{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(11,15,23,.96) 18%,rgba(11,15,23,.72) 55%,rgba(11,15,23,.30)),
+  linear-gradient(0deg,var(--fundo) 2%,transparent 40%),
+  radial-gradient(60% 50% at 78% 40%,rgba(56,189,248,.20),transparent 70%)}
+.hero-conteudo{position:relative;z-index:2;max-width:640px}
+.hero h1{font-size:clamp(3.2rem,9vw,6.8rem)}
+.hero-texto{margin:1.6rem 0 2rem;font-size:1.12rem;color:var(--suave);max-width:30rem;line-height:1.65}
+.hero-texto strong{color:var(--texto)}
+.hero-acoes{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-ouro{background:linear-gradient(135deg,var(--ouro),var(--ouro2));color:#0b0f17;font-weight:700;
+  padding:.9rem 1.7rem;border-radius:999px;display:inline-block;transition:transform .3s,box-shadow .3s}
+.btn-ouro:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(56,189,248,.35)}
+.btn-contorno{border:1px solid var(--linha);padding:.9rem 1.7rem;border-radius:999px;display:inline-block;transition:border-color .3s,color .3s}
+.btn-contorno:hover{border-color:var(--ouro);color:var(--ouro)}
+.hero-socials{display:flex;gap:1.1rem;margin-top:2.2rem;font-size:1.35rem}
+.hero-socials a{opacity:.8;transition:.3s}.hero-socials a:hover{opacity:1;color:var(--ouro);transform:translateY(-3px)}
+.hero-cartao{position:absolute;right:clamp(1.2rem,5vw,4rem);bottom:2.4rem;background:rgba(15,23,42,.72);
+  border:1px solid var(--linha);border-radius:14px;padding:.9rem 1.2rem;font-size:.85rem;color:var(--suave);backdrop-filter:blur(8px)}
+.hero-cartao strong{color:var(--ouro)}
+
+/* seções */
+.secao{padding:7rem clamp(1.2rem,6vw,5rem);max-width:1280px;margin:0 auto}
+.texto-grande{margin-top:2rem;font-size:clamp(1.15rem,2.4vw,1.5rem);line-height:1.75;color:var(--suave);max-width:52rem}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:3rem}
+.skill{border:1px solid var(--linha);border-radius:18px;padding:1.6rem;display:flex;gap:1rem;align-items:center;
+  background:linear-gradient(160deg,rgba(56,189,248,.06),transparent);transition:transform .35s,border-color .35s}
+.skill:hover{transform:translateY(-4px);border-color:var(--ouro)}
+.skill i{font-size:1.9rem}
+
+/* 4) scrollytelling com pin */
+.scrolly{height:340vh;position:relative;background:var(--fundo2)}
+.scrolly-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1.1fr .9fr;
+  gap:3rem;align-items:center;padding:6rem clamp(1.2rem,6vw,5rem);max-width:1280px;margin:0 auto}
+.scrolly-contador{color:var(--ouro);font-family:var(--serif);font-size:1.1rem;margin:1.2rem 0 2rem}
+.scrolly-passos{position:relative;min-height:11rem}
+.passo{position:absolute;inset:0;opacity:0;transform:translateY(34px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.passo.ativo{opacity:1;transform:none;pointer-events:auto}
+.passo h3{font-family:var(--serif);font-size:clamp(1.8rem,3.6vw,2.7rem);margin-bottom:.7rem}
+.passo p{color:var(--suave);font-size:1.08rem;line-height:1.65;max-width:30rem}
+.scrolly-palco{position:relative;height:min(58vh,480px);border:1px solid var(--linha);border-radius:26px;
+  background:radial-gradient(70% 70% at 50% 42%,rgba(56,189,248,.16),transparent 72%);display:grid;place-items:center;overflow:hidden}
+.palco-icone{position:absolute;font-size:7rem;color:var(--ouro);opacity:0;transform:scale(.8) translateY(26px);
+  transition:opacity .6s ease,transform .6s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 18px 44px rgba(56,189,248,.35))}
+.palco-icone.ativo{opacity:1;transform:none}
+.palco-barra{position:absolute;left:1.6rem;right:1.6rem;bottom:1.6rem;height:3px;background:rgba(56,189,248,.18);border-radius:99px}
+.palco-barra span{display:block;height:100%;width:16.6%;background:var(--ouro);border-radius:99px;transition:width .5s ease}
+
+/* rodapé */
+.rodape{padding:7rem clamp(1.2rem,6vw,5rem) 3rem;text-align:center;background:var(--fundo2);border-top:1px solid var(--linha)}
+.rodape-botoes{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:2.6rem 0 3.5rem}
+.rodape-botoes a{background:linear-gradient(135deg,var(--ouro),var(--ouro2));color:#0b0f17;
+  border:1px solid transparent;font-weight:700;transition:transform .3s,box-shadow .3s}
+.rodape-botoes a:hover{color:#0b0f17;border-color:transparent;transform:translateY(-2px);
+  box-shadow:0 12px 32px rgba(56,189,248,.35)}
+.copyright{color:var(--suave);font-size:.88rem}
+.whatsapp-float{position:fixed;right:1.4rem;bottom:1.4rem;z-index:55;width:58px;height:58px;border-radius:50%;
+  background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 28px rgba(0,0,0,.45);
+  animation:flutua 2.6s ease-in-out infinite}
+@keyframes flutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+@media(max-width:1024px){ /* hamburguer so celular/tablet; desktop menu fixo no topo */
+  .menu{display:none}.menu-btn{display:block}
+  .scrolly-pin{grid-template-columns:1fr;gap:1.4rem;padding-top:5.5rem}
+  .scrolly-palco{height:34vh}.palco-icone{font-size:4.4rem}
+  .hero-cartao{display:none}
+  .hero-foto img{object-position:center 12%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .titulo-mascara .linha>span,.reveal{transform:none;opacity:1}
+}
+
+/* sem listra de rolagem (a rolagem continua funcionando) */
+html{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{width:0;height:0;display:none}

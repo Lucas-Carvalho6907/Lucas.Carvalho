@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lucas Carvalho | Dev Full Stack</title>
+<meta name="description" content="Lucas Carvalho, desenvolvedor Full Stack: sites, sistemas web, automação e suporte técnico." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#home">Lucas <em>Carvalho</em><span></span></a>
+  <nav class="menu">
+    <a href="#about">Sobre</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#services">Serviços</a>
+    <a class="btn-pill" href="#contact">Falar comigo</a>
+  </nav>
+  <button class="menu-btn" id="open-menu" aria-label="Abrir menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+</header>
+<nav class="sidebar" id="sidebar">
+  <button class="close-btn" id="close-menu" aria-label="Fechar menu"><i class="fas fa-times"></i></button>
+  <a href="#home">Início</a><a href="#about">Sobre</a><a href="#skills">Habilidades</a>
+  <a href="#services">Serviços</a><a href="#contact">Contato</a>
+</nav>
+
+<main>
+  <!-- HERO: foto viva no topo -->
+  <section id="home" class="hero">
+    <div class="hero-foto" aria-hidden="true">
+      <img src="img/perfil.png" alt="" id="hero-img">
+      <div class="hero-veu"></div>
+    </div>
+    <div class="hero-conteudo">
+      <p class="eyebrow reveal">Desenvolvedor Full Stack</p>
+      <h1 class="titulo-mascara">
+        <span class="linha"><span>Sites com</span></span>
+        <span class="linha"><span><em>Designers Únicos.</em></span></span>
+      </h1>
+      <div class="hero-acoes reveal">
+        <a class="btn-ouro" href="#services">Ver serviços</a>
+        <a class="btn-contorno" href="https://wa.me/5582987427432?text=Olá%20Lucas." target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+      </div>
+      <div class="hero-socials reveal">
+        <a href="https://wa.me/5582987427432?text=Olá%20Lucas." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://github.com/Lucas-Carvalho6907" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lucascarvalho27211@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="E-mail"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="secao">
+    <h2 class="titulo-mascara"><span class="linha"><span>Sobre <em>mim</em></span></span></h2>
+    <p class="texto-grande reveal">Sou Desenvolvedor Full Stack Pleno, formado em Análise e Desenvolvimento de Sistemas e com formação em andamento em Administração. Tenho experiência com desenvolvimento web, análise de dados e suporte técnico.</p>
+  </section>
+
+  <section id="skills" class="secao">
+    <h2 class="titulo-mascara"><span class="linha"><span>Habilidades <em>técnicas</em></span></span></h2>
+    <div class="skills-grid">
+      <div class="skill reveal"><i class="fab fa-js-square" style="color:#f7df1e"></i><span>HTML, CSS, JavaScript</span></div>
+      <div class="skill reveal"><i class="fab fa-python" style="color:#3776ab"></i><span>Python, Django, Java, C#</span></div>
+      <div class="skill reveal"><i class="fas fa-database" style="color:#38bdf8"></i><span>Banco de dados</span></div>
+      <div class="skill reveal"><i class="fas fa-chart-bar" style="color:#6366f1"></i><span>Power BI e análise de dados</span></div>
+      <div class="skill reveal"><i class="fas fa-code-branch" style="color:#38bdf8"></i><span>Git e versionamento</span></div>
+      <div class="skill reveal"><i class="fas fa-file-excel" style="color:#217346"></i><span>Pacote Office avançado</span></div>
+    </div>
+  </section>
+
+  <!-- SCROLLYTELLING COM PIN: serviços -->
+  <section id="services" class="scrolly">
+    <div class="scrolly-pin">
+      <div class="scrolly-texto">
+        <h2 class="titulo-mascara"><span class="linha"><span>O que eu <em>faço</em></span></span></h2>
+        <p class="scrolly-contador"><span id="scrolly-num">01</span> / 06</p>
+        <div class="scrolly-passos" id="scrolly-passos">
+          <article class="passo ativo"><h3>Sites institucionais</h3><p>Criação de presenças digitais sólidas e elegantes.</p></article>
+          <article class="passo"><h3>Portfólios</h3><p>Designs exclusivos e sob medida.</p></article>
+          <article class="passo"><h3>Sistemas web</h3><p>Integração completa com banco de dados.</p></article>
+          <article class="passo"><h3>Automação e dados</h3><p>Otimização de processos e análise inteligente.</p></article>
+          <article class="passo"><h3>Suporte técnico</h3><p>Manutenção de computadores, notebooks, impressoras e servidores.</p></article>
+          <article class="passo"><h3>Atendimento</h3><p>Atendimento remoto e presencial, na sua empresa ou residência.</p></article>
+        </div>
+      </div>
+      <div class="scrolly-palco" id="scrolly-palco" aria-hidden="true">
+        <div class="palco-icone ativo"><i class="fas fa-code"></i></div>
+        <div class="palco-icone"><i class="fas fa-user-circle"></i></div>
+        <div class="palco-icone"><i class="fas fa-database"></i></div>
+        <div class="palco-icone"><i class="fas fa-chart-line"></i></div>
+        <div class="palco-icone"><i class="fas fa-tools"></i></div>
+        <div class="palco-icone"><i class="fas fa-headset"></i></div>
+        <div class="palco-barra"><span id="palco-progresso"></span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" class="rodape">
+  <h2 class="titulo-mascara"><span class="linha"><span>Vamos <em>conversar?</em></span></span></h2>
+  <div class="rodape-botoes reveal">
+    <a class="btn-ouro" href="https://wa.me/5582987427432?text=Olá%20Lucas." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    <a class="btn-contorno" href="https://github.com/Lucas-Carvalho6907" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn-contorno" href="https://mail.google.com/mail/?view=cm&fs=1&to=lucascarvalho27211@gmail.com" target="_blank" rel="noopener noreferrer">E-mail</a>
+  </div>
+  <p class="copyright">© <span id="ano">2026</span> • Lucas Carvalho. Todos os direitos reservados.</p>
+</footer>
+
+
+<a href="https://wa.me/5582987427432?text=Olá%20Lucas." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<script src="script.js"></script>
+</body>
+</html>
